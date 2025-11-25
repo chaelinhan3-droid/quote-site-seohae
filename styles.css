@@ -1,0 +1,143 @@
+:root {
+  --bg: #fff7f2;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #6b6b6b;
+  --accent: #ff6b6b;
+  --radius: 18px;
+  --maxw: 720px;
+  font-family: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 다크 모드 변수 정의 */
+body.dark {
+  --bg: #1a1b1e;
+  --card: #25262b;
+  --text: #e6eef8;
+  --muted: #909296;
+  background: #1a1b1e; /* 그라데이션 대신 단색이 다크모드에선 눈이 편할 수 있습니다 */
+}
+
+/* 기본 초기화 */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #fff7f2 0%, #fff1f6 100%);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  transition: background 0.3s ease, color 0.3s ease; /* 테마 전환 애니메이션 */
+}
+
+.app {
+  width: 100%;
+  max-width: var(--maxw);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* 상단 바 */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.topbar h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.5px; }
+.controls { display: flex; gap: 8px; align-items: center; }
+
+/* 버튼 및 입력창 공통 스타일 */
+button, select, textarea {
+  font-family: inherit;
+}
+
+button {
+  background: var(--card);
+  border: 1px solid rgba(0,0,0,0.05);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform 0.1s ease, background 0.3s;
+}
+button:active { transform: scale(0.98); }
+
+/* 다크모드일 때 버튼 스타일 보정 */
+body.dark button, body.dark select, body.dark textarea {
+  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--card);
+  color: var(--text);
+}
+
+select {
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.05);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  outline: none;
+}
+
+/* 카드 영역 */
+.card {
+  background: var(--card);
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.quote {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  font-weight: 500;
+}
+
+.meta { margin-top: 16px; color: var(--muted); font-size: 0.95rem; font-style: italic; }
+
+.quoteActions { display: flex; justify-content: center; }
+#newQuoteBtn {
+    background: var(--accent);
+    color: white;
+    font-weight: bold;
+    padding: 12px 24px;
+}
+
+/* 메모장 영역 */
+.notes textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.05);
+  resize: vertical;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1rem;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+}
+.notes textarea:focus { outline: 2px solid var(--accent); }
+
+.noteActions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+
+.foot { color: var(--muted); text-align: center; font-size: 0.85rem; padding: 12px 0; }
+
+/* 반응형 */
+@media (max-width: 480px) {
+    .topbar h1 { font-size: 1.3rem; }
+    .quote { font-size: 1.15rem; }
+}

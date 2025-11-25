@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quotes for S</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" id="mainApp">
+    <header class="topbar">
+      <h1>서해 전용 문장들</h1>
+      <div class="controls">
+        <button id="toggleTheme" aria-label="테마 전환">🌙</button>
+        <select id="authorFilter" aria-label="작가 선택">
+          <option value="all">모두 보기</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="card" id="quoteCard" tabindex="0" aria-live="polite">
+      <p id="quoteText" class="quote">로딩 중...</p>
+      <p id="quoteMeta" class="meta"></p>
+    </section>
+    
+    <div class="quoteActions">
+        <button id="newQuoteBtn">다음 문장 보기</button>
+    </div>
+
+    <section class="notes">
+      <textarea id="loveNote" placeholder="여자친구에게 하고픈 말 적기..."></textarea>
+      <div class="noteActions">
+        <button id="saveNote">메모 저장</button>
+        <button id="shareBtn">문장 복사하기</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <small>식사를 잘 챙기세요.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
